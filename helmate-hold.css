@@ -1,0 +1,10 @@
+.hold-active {
+  background: #ffab40 !important;
+  outline: 3px solid #e87800 !important;
+  outline-offset: -3px;
+}
+:is(.photo-box, #photo-frame, .photo-frame, .memo-box img).hold-active {
+  outline: 4px solid #ff8c00 !important;
+  outline-offset: 0;
+  box-shadow: 0 0 12px #ff8c00;
+}

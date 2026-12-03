@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>豆知識</title></head>
+<body><a href="kuigo.html">豆知識へ</a><script>
+  const genre = ["HELP","TAX","WORK","MEAL","RIGHTS","PENSION"][
+    Number(new URLSearchParams(location.search).get("topic"))
+  ];
+  location.replace(genre ? "kuigo.html?genre=" + genre : "kuigo.html");
+</script></body></html>
