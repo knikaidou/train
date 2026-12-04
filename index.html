@@ -871,10 +871,12 @@
           border-radius: 14px;
           text-align:center;
         }
-        .train-banner{position:relative;max-width:100%;margin:0 auto 12px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-        .train-banner img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 16px #a33a1866}
-        .train-banner-version{position:absolute;right:8px;bottom:4px;padding:3px 8px;border-radius:8px;background:#172a32e8;color:white;font-size:11px;font-weight:700;pointer-events:none}
-        .train-banner-hint{position:absolute;bottom:4px;left:8px;background:#172a32c9;color:white;border-radius:10px;padding:3px 9px;font-size:12px}
+        .train-banner{box-sizing:border-box;max-width:100%;margin:0 auto 10px;padding:3px;border:4px solid #185db2;border-radius:16px;background:#cde4ff;box-shadow:0 5px 14px #163d743d}
+        .train-banner img{display:block;width:100%;height:auto;border-radius:9px}
+        .train-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto 12px}
+        .train-actions button{min-height:54px;font:inherit;font-size:1.05rem;font-weight:900;border:2px solid;border-radius:14px;cursor:pointer}
+        #mirrorOpen{color:#152638;border-color:#69798a;background:linear-gradient(155deg,#fafcff 19%,#cbd4dd 46%,#f3f6f9 49%,#a9b7c4 85%);box-shadow:inset 0 0 0 2px #ffffffa8,0 3px 7px #39495440}
+        #trainReplay{color:white;border-color:#0a3c7b;background:linear-gradient(#2f76bc,#123e75);box-shadow:inset 0 1px 0 #a6d2ff75,0 3px 7px #13487b45}
         .train-mirror{position:fixed;inset:0;z-index:99999;background:#070707;display:none;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
         .train-mirror.active{display:grid;grid-template-rows:minmax(0,1fr) auto}
         .train-mirror-view{min-height:0;min-width:0;display:flex;box-sizing:border-box}
@@ -947,10 +949,12 @@
     <script src="helmate-intro.js"></script>
 <div class="outer-frame">
 
-    <div id="trainBanner" class="train-banner" role="button" tabindex="0" aria-label="１秒長押しで手鏡を開く" title="１秒長押しで手鏡を開く">
-        <img id="trainBannerImage" src="train-christmas.webp" alt="ヘルパーステーション トレイン（クリスマス看板）">
-        <div class="train-banner-hint">１秒長押しで手鏡を開く</div>
-        <span class="train-banner-version">VER 1014</span>
+    <div class="train-banner">
+        <img id="trainBannerImage" src="train-christmas.webp" alt="ヘルパーステーション トレイン">
+    </div>
+    <div class="train-actions">
+        <button type="button" id="mirrorOpen">手鏡</button>
+        <button type="button" id="trainReplay">電車</button>
     </div>
 
     <div class="employee-proof">ヘルパーステーションクリスマス特別バージョン</div>
@@ -1067,6 +1071,11 @@
         <div class="rule-box-body">変更できる文字や画像は１秒長押ししてください。押している間はオレンジに光ります。文字は入力画面、写真は画像の操作画面または選択画面が開きます。</div>
     </div>
 
+    <div class="rule-box">
+        <div class="rule-box-head"><div>鏡が出ない時</div></div>
+        <div class="rule-box-body">鏡が出ない時は画面右側などにある黒い３点をタップしデフォルトのブラウザをタップして下さい</div>
+    </div>
+
     <div class="terms-box">
         <div class="terms-title">ご利用について・ご利用規約</div>
         <div id="termsBody" class="terms-body">ヘルメイトは、大分市のヘルパーステーション「トレイン」の皆さまが、日々の業務を楽しく、効率よく進めるための無料アプリです。手鏡や電話、スーパーのチラシ、利用者ごとの情報を整理する機能などがあります。
@@ -1099,7 +1108,7 @@
         <img src="nikaido-logo.webp" alt="nikaido-logo">
     </div>
 
-    <p class="creator-credit">制作：Office Nikaido<br>製造年月日（更新日）<time datetime="2026-12-04">2026年12月4日</time></p>
+    <p class="creator-credit">制作：Office Nikaido<br><strong>VER 1015</strong><br>製造年月日（更新日）<time datetime="2026-12-04">2026年12月4日</time></p>
 
     <!-- ===== メモ帳モーダル ===== -->
     <div id="memoModal" class="modal-backdrop" aria-hidden="true">
@@ -1821,12 +1830,12 @@
 
 <script>
 (()=>{
-  const banner=document.getElementById('trainBanner');
+  const open=document.getElementById('mirrorOpen');
   const overlay=document.getElementById('trainMirror');
   const video=document.getElementById('trainMirrorVideo');
   const close=document.getElementById('trainMirrorClose');
   const status=document.getElementById('trainMirrorStatus');
-  let stream=null, requestId=0, timer=null, startX=0, startY=0;
+  let stream=null, requestId=0;
 
   async function openMirror(){
     if(overlay.classList.contains('active'))return;
@@ -1858,12 +1867,11 @@
       if(stream)stream.getTracks().forEach(track=>track.stop());
       stream=null;
       video.srcObject=null;
-      status.textContent='カメラを起動できません。カメラの許可とHTTPS接続を確認してください。';
+      status.textContent='カメラを起動できません。LINEなどで開いた場合は、画面の黒い３点から「デフォルトのブラウザを使う」か「ブラウザで開く」を選んでください。ブラウザで開いている場合は、カメラの許可をご確認ください。';
     }
   }
   function closeMirror(){
     ++requestId;
-    if(timer){clearTimeout(timer);timer=null;}
     if(stream){stream.getTracks().forEach(track=>track.stop());stream=null;}
     video.pause();
     video.srcObject=null;
@@ -1871,23 +1879,10 @@
     overlay.setAttribute('aria-hidden','true');
     status.textContent='';
   }
-  function hold(el, action){
-    el.addEventListener('pointerdown',e=>{
-      if(e.button!==0)return;
-      clearTimeout(timer);startX=e.clientX;startY=e.clientY;
-      timer=setTimeout(()=>{timer=null;action();},1000);
-    });
-    el.addEventListener('pointermove',e=>{
-      if(Math.abs(e.clientX-startX)>15||Math.abs(e.clientY-startY)>15){clearTimeout(timer);timer=null;}
-    });
-    for(const ev of ['pointerup','pointercancel','pointerleave'])el.addEventListener(ev,()=>{clearTimeout(timer);timer=null;});
-    el.addEventListener('contextmenu',e=>e.preventDefault());
-  }
-  hold(banner,openMirror);
+  open.addEventListener('click',openMirror);
   close.addEventListener('click',closeMirror);
   window.addEventListener('pagehide',closeMirror);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)closeMirror();});
-  banner.addEventListener('keydown',e=>{if(e.key==='Enter'){openMirror();}});
   const seasonal={christmas:'train-christmas.webp',normal:'train-normal.svg'};
   const now=new Date();
   document.getElementById('trainBannerImage').src=(now.getMonth()===11)?seasonal.christmas:seasonal.normal;

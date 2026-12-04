@@ -36,6 +36,8 @@
       border:2px solid var(--blue); background:#fff; color:var(--blue);
       padding:10px 12px; border-radius:12px; font-weight:900; cursor:pointer;
     }
+    .quiz-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+    .quiz-navigation button{min-height:54px;padding:8px 4px;font-size:clamp(.95rem,4vw,1.15rem)}
     button.primary{ background:var(--blue); color:#fff; }
     button.danger{ border-color:#d32f2f; color:#d32f2f; }
     button:disabled{ opacity:.5; cursor:not-allowed; }
@@ -63,10 +65,12 @@
       <div id="opts"></div>
     <p id="explanation" aria-live="polite" hidden></p>
 
+      <div class="quiz-navigation">
+        <button id="prevBtn" onclick="prev()">前へ</button>
+        <button class="primary" id="nextBtn" onclick="next()">次へ</button>
+        <button onclick="goHome()">ＴＯＰへ</button>
+      </div>
       <div class="btns">
-        <button onclick="prev()">戻る</button>
-        <button class="primary" id="nextBtn" onclick="next()" disabled>次へ</button>
-        <button onclick="goHome()">表紙へ</button>
         <button class="danger" onclick="resetThis()">このジャンルをリセット</button>
       </div>
     </div>
@@ -136,7 +140,8 @@
     const ans = questions[idx].answer;
     const judged = (picked !== null);
 
-    document.getElementById("nextBtn").disabled = !judged;
+    document.getElementById("prevBtn").disabled = idx === 0;
+    document.getElementById("nextBtn").disabled = idx === TOTAL - 1;
 
     const explanation = document.getElementById("explanation");
     explanation.hidden = !judged || !questions[idx].explanation;
@@ -185,7 +190,7 @@
     saveState();
   }
 
-  function next(){ if (idx < TOTAL - 1){ idx++; render(); } else { alert("このジャンルは最後まで到達しました。表紙へ戻れます。"); } }
+  function next(){ if (idx < TOTAL - 1){ idx++; render(); } else { alert("このジャンルは最後まで到達しました。ＴＯＰへ戻れます。"); } }
   function prev(){ if (idx > 0){ idx--; render(); } }
   function goHome(){ saveState(); location.href = "kai_home.html"; }
 
