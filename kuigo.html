@@ -149,9 +149,10 @@
 </style>
 <link rel="stylesheet" href="relax-room.css">
 <style>
-#triviaNavigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#triviaNavigation .btn{min-width:0}
-#triviaNavigation .btn:disabled{opacity:.46;cursor:default}
+#triviaNavigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#triviaNavigation button{min-width:0;min-height:54px;padding:8px 4px;font:inherit;font-size:clamp(.95rem,4vw,1.15rem);font-weight:900;border:2px solid #1e88e5;border-radius:12px;background:#fff;color:#1e88e5;cursor:pointer}
+#triviaNavigation button.primary{background:#1e88e5;color:#fff}
+#triviaNavigation button:disabled{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 <body class="relax-theme">
@@ -190,11 +191,10 @@
       <p id="triviaSource" class="stat" hidden></p>
     </div>
 
-    <div class="actions" id="triviaNavigation">
-      <button type="button" class="btn" data-step="-50">50件前へ</button>
-      <button type="button" class="btn" data-step="50">50件先へ</button>
-      <button type="button" class="btn" data-step="-1">前の豆知識</button>
-      <button type="button" class="btn" data-step="1">次の豆知識</button>
+    <div id="triviaNavigation">
+      <button type="button" data-step="-1">前へ</button>
+      <button type="button" class="primary" data-step="1">次へ</button>
+      <button type="button" id="triviaTop">TOP</button>
     </div>
     </div>
   </div>
@@ -816,18 +816,8 @@ function showEntry(){
   document.getElementById("statLine").textContent =
     `${LABEL[currentKey]}：${index + 1} / ${pool.length}件`;
   showSources(entry);
-  for (const button of document.querySelectorAll("#triviaNavigation button")) {
-    const step = Number(button.dataset.step);
-    const atBoundary = step < 0 ? index === 0 : index === pool.length - 1;
-    if (Math.abs(step) === 50) {
-      const longList = pool.length > 50;
-      button.textContent = longList
-        ? (step < 0 ? "50件前へ" : "50件先へ")
-        : (step < 0 ? "最初へ" : "最後へ");
-      button.disabled = !longList && atBoundary;
-    } else {
-      button.disabled = atBoundary;
-    }
+  for (const button of document.querySelectorAll("#triviaNavigation [data-step]")) {
+    button.disabled = Number(button.dataset.step) < 0 ? index === 0 : index === pool.length - 1;
   }
 }
 
@@ -851,17 +841,25 @@ document.getElementById("btnBack").addEventListener("click", ()=>{
 function moveEntry(step){
   const index = positions.get(currentKey);
   const count = POOLS[currentKey].length;
-  if (Math.abs(step) === 50 && count > 50) {
-    positions.set(currentKey, (index + step + count) % count);
-  } else {
-    positions.set(currentKey, Math.min(count - 1, Math.max(0, index + step)));
-  }
+  positions.set(currentKey, Math.min(count - 1, Math.max(0, index + step)));
   showEntry();
 }
 
-for (const button of document.querySelectorAll("#triviaNavigation button")) {
+for (const button of document.querySelectorAll("#triviaNavigation [data-step]")) {
   button.addEventListener("click", () => moveEntry(Number(button.dataset.step)));
 }
+
+document.getElementById("triviaTop").addEventListener("click", () => {
+  document.getElementById("triviaContent").hidden = true;
+  document.getElementById("statLine").textContent = "ジャンルを選ぶと、豆知識を1件ずつ表示します。";
+  const activeChip = document.querySelector(".chip.active");
+  if (activeChip) {
+    activeChip.classList.remove("active");
+    activeChip.setAttribute("aria-pressed", "false");
+    activeChip.focus();
+  }
+  window.scrollTo(0, 0);
+});
 
 document.getElementById("chipRow").addEventListener("click", (e)=>{
   const t = e.target;

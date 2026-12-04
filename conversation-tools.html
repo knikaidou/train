@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ヘルメイト</title>
+<style>
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:#eef5ff;color:#152942;font:1.12rem/1.6 system-ui,sans-serif}
+  main{max-width:42rem;margin:auto;padding:1rem}
+  h1{font-size:1.55rem;margin:.3rem 0 1rem}
+  label{display:block;font-weight:bold;margin:.8rem 0 .35rem}
+  textarea,select,input{width:100%;padding:.65rem;border:2px solid #486894;border-radius:.6rem;background:white;color:inherit;font:inherit}
+  textarea{min-height:9rem;resize:vertical}
+  button,a.back{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.5rem 1rem;border:2px solid #1d59a5;border-radius:.6rem;background:#fff;color:#163c70;font:inherit;font-weight:bold;text-decoration:none;cursor:pointer}
+  button.primary{background:#1d59a5;color:white}
+  .actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+  .note{font-size:.98rem}
+  body.presenting{background:#fff}
+  .result{width:100%;min-height:100dvh;padding:clamp(.65rem,3vw,1.4rem)}
+  .result header{position:sticky;top:0;background:white;padding:.35rem 0 .6rem;border-bottom:2px solid #b7cbe3}
+  .large-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:.6em 0;font-size:clamp(2rem,9vw,6rem);font-weight:800;line-height:1.25;color:#10243b}
+  @media (orientation:landscape){.large-text{font-size:clamp(2.7rem,8vw,7rem)}}
+  table{border-collapse:collapse;width:100%;margin-block:.75rem;font-size:clamp(1rem,3vw,1.55rem)}
+  th,td{padding:.4em;border:1px solid #9fb7d4;text-align:left;vertical-align:top}
+  th{background:#e0edff}
+  #ageSummary{margin:.45rem 0}
+</style>
+<script src="age-topics.js" defer></script>
+<script src="conversation-tools.js" defer></script>
+</head>
+<body>
+<main id="entry">
+  <a class="back" href="index.html?skipIntro=1">戻る</a>
+  <form id="memoForm" hidden>
+    <h1>大画面メモ</h1>
+    <label for="memoText">伝えたいこと</label>
+    <textarea id="memoText" required autocomplete="off" placeholder="ここに入力してください"></textarea>
+    <p class="note">音声で入力するときは、スマホのキーボードにあるマイクを押します。</p>
+    <button class="primary" type="submit">拡大</button>
+  </form>
+  <form id="ageForm" hidden>
+    <h1>年齢話題</h1>
+    <label for="age">年齢</label>
+    <input id="age" type="number" min="0" max="130" step="1" inputmode="numeric" required autocomplete="off">
+    <label for="topicFilter">性別</label>
+    <select id="topicFilter">
+      <option value="">選択しない（共通の話題を表示）</option>
+      <option value="female">女性</option>
+      <option value="male">男性</option>
+    </select>
+    <p class="note">18〜30歳だった頃の話題を表示します。誕生日によって年が1年ずれることがあります。</p>
+    <button class="primary" type="submit">表示</button>
+  </form>
+</main>
+<section id="result" class="result" hidden aria-label="表示結果">
+  <header>
+    <button id="resultBack" type="button">戻る</button>
+    <span id="rotateHint" class="note" hidden>スマホを横向きにすると広く表示できます。</span>
+  </header>
+  <p id="memoResult" class="large-text" hidden></p>
+  <section id="ageResult" hidden>
+    <h1>青春時代の話題</h1>
+    <p id="ageSummary" aria-live="polite"></p>
+    <div id="topicTables"></div>
+    <p class="note">参考資料　<a href="https://showakan.jp/about/showa-chronology/" target="_blank" rel="noopener">昭和館の年表</a>・<a href="https://www.jacompa.or.jp/record/" target="_blank" rel="noopener">日本レコード大賞</a>・<a href="https://www.japan-academy-prize.jp/prizes/" target="_blank" rel="noopener">日本アカデミー賞</a></p>
+  </section>
+</section>
+</body>
+</html>

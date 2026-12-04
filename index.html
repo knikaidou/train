@@ -958,7 +958,8 @@
         <video id="introVideo" playsinline preload="none" aria-hidden="true"></video>
         <button type="button" id="introSkip" aria-label="動画を停止して表紙へ">タップして表紙へ</button>
     </div>
-    <script src="helmate-intro.js"></script>
+    <script src="conversation-launch.js" defer></script>
+<script src="helmate-intro.js"></script>
 <div class="outer-frame">
 
     <div class="train-banner christmas" id="trainBanner">
@@ -1011,6 +1012,8 @@
 
     <div class="app-grid">
         <button id="btnMemo" class="app-btn" data-open="">メモ帳</button>
+        <button type="button" id="btnLargeMemo" class="app-btn">大画面メモ</button>
+        <button type="button" id="btnAgeTopics" class="app-btn">年齢話題</button>
         <button id="btnCalc" class="app-btn" data-open="">録音</button>
         <button id="btnLine" class="app-btn" data-open="https://www.tiktok.com/">Tiktok</button>
         <button class="app-btn" data-open="https://www.yahoo.co.jp/">ヤフー</button>
@@ -1142,11 +1145,13 @@
                 <li>「共有」（四角から上向き矢印）をタップします。見当たらない場合は、ページのメニューから「共有」を開きます。</li>
                 <li>「ホーム画面に追加」を選び、名前を「ヘルメイト」にして右上の「追加」をタップします。</li>
             </ol>
+            <h3>設定完了の確認</h3>
+            <p>ホーム画面のアイコンから開きます。最初の電車が無音の場合は、表紙の「電車」を押してください。「手鏡」を押し、カメラの許可を求められたら許可してください。電車の音が聞こえ、手鏡に映ったら設定完了です。</p>
             <p style="margin-top:.8em">LINEなどのアプリ内で開いた場合は、リンクをコピーしてAndroidはChrome、iPhoneはSafariで開いてください。</p>
         </div>
     </section>
 
-    <p class="creator-credit">制作：Office Nikaido<br><strong>VER 1022</strong><br>製造年月日（更新日）<time datetime="2026-12-04">2026年12月4日</time></p>
+    <p class="creator-credit">制作：Office Nikaido<br><strong>VER 1023</strong><br>製造年月日（更新日）<time datetime="2026-12-04">2026年12月4日</time></p>
 
     <!-- ===== メモ帳モーダル ===== -->
     <div id="memoModal" class="modal-backdrop" aria-hidden="true">
@@ -1643,8 +1648,8 @@
         });
 
         function getPhoneItem(i){
-          const name = loadValue("phone_name_" + i, "未登録");
-          const num  = loadValue("phone_num_"  + i, "");
+          const name = loadValue("phone_name_" + i, i === 0 ? "トレイン事務所" : "未登録");
+          const num  = loadValue("phone_num_" + i, i === 0 ? "097-574-6077" : "");
           return {name, num};
         }
         function setPhoneItem(i, name, num){
