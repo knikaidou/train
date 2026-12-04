@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ヘルメイト｜トレイン</title>
+    <link rel="icon" type="image/png" href="helmate-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="helmate-icon.png">
 
     <style>
         :root {
@@ -939,6 +941,11 @@
         border-radius: 999px;
     }
     #phoneToggle[aria-expanded="true"] { background: #0c5632; }
+    .home-screen-guide h2 { margin: 0; font-size: 1rem; }
+    .home-screen-guide h3 { margin: 1em 0 .3em; font-size: 1rem; }
+    .home-screen-guide p { margin: 0 0 .65em; }
+    .home-screen-guide ol { margin: 0; padding-inline-start: 1.5em; }
+    .home-screen-guide li + li { margin-top: .25em; }
     .creator-credit { margin: 10px 0 0; text-align: center; color: #334155; font-size: .85rem; }
     #phoneToggle .phone-symbol { width: 46px; height: 46px; object-fit: contain; }
 </style>
@@ -1117,7 +1124,29 @@
         <img src="nikaido-logo.webp" alt="nikaido-logo">
     </div>
 
-    <p class="creator-credit">制作：Office Nikaido<br><strong>VER 1020</strong><br>製造年月日（更新日）<time datetime="2026-12-04">2026年12月4日</time></p>
+    <section class="rule-box home-screen-guide" aria-labelledby="homeScreenGuideTitle">
+        <div class="rule-box-head">
+            <h2 id="homeScreenGuideTitle">スマホのホーム画面にアイコンを追加する方法</h2>
+        </div>
+        <div class="rule-box-body">
+            <p>案内にあるURLをタップするか、スマホのカメラでQRコードを読み取り、表示されたURLをタップします。次の手順で追加すると、次回からアイコンを押すだけで開けます。</p>
+            <h3>Android（Chrome）</h3>
+            <ol>
+                <li>ヘルメイトの表紙をChromeで開きます。</li>
+                <li>右上の「︙」から「ホーム画面に追加」をタップします。</li>
+                <li>「ショートカットを作成」が出たら選び、名前を「ヘルメイト」にして「追加」をタップします。</li>
+            </ol>
+            <h3>iPhone（Safari）</h3>
+            <ol>
+                <li>ヘルメイトの表紙をSafariで開きます。</li>
+                <li>「共有」（四角から上向き矢印）をタップします。見当たらない場合は、ページのメニューから「共有」を開きます。</li>
+                <li>「ホーム画面に追加」を選び、名前を「ヘルメイト」にして右上の「追加」をタップします。</li>
+            </ol>
+            <p style="margin-top:.8em">LINEなどのアプリ内で開いた場合は、リンクをコピーしてAndroidはChrome、iPhoneはSafariで開いてください。</p>
+        </div>
+    </section>
+
+    <p class="creator-credit">制作：Office Nikaido<br><strong>VER 1021</strong><br>製造年月日（更新日）<time datetime="2026-12-04">2026年12月4日</time></p>
 
     <!-- ===== メモ帳モーダル ===== -->
     <div id="memoModal" class="modal-backdrop" aria-hidden="true">
