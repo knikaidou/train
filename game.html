@@ -540,8 +540,8 @@
 </style>
 <link rel="stylesheet" href="relax-room.css">
 <style>
-.room-video{margin-top:16px;padding:6px;border:1px solid var(--room-edge);border-radius:14px;background:#080e1a;box-shadow:var(--room-frame)}
-.room-video video{display:block;width:100%;max-height:55vh;border-radius:8px;background:#080e1a}
+.room-video{width:100%;height:100vh;height:100svh;overflow:hidden;background:#080e1a}
+.room-video video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 </style>
 </head>
 
@@ -559,6 +559,10 @@
 
     <div class="content" id="screen"></div>
   </div>
+</div>
+
+<div class="room-video" id="roomVideoFrame" hidden>
+  <video id="roomClip" playsinline loop autoplay muted controls aria-label="ビールヘルパーの動画"></video>
 </div>
 
 <script src="helmate-storage.js"></script>
@@ -581,6 +585,12 @@
   const section = new URLSearchParams(location.search).get('section');
   const isGameMenu = section === 'games';
   if (section === 'quiz') { location.replace('kuigo.html'); return; }
+  if (!isGameMenu) {
+    const clip = document.getElementById('roomClip');
+    document.getElementById('roomVideoFrame').hidden = false;
+    clip.muted = true;
+    clip.src = 'beer-helper.mp4';
+  }
   document.getElementById('btnExit').addEventListener('click', () => {
     location.href = isGameMenu ? 'game.html' : 'index.html?skipIntro=1';
   });
@@ -773,11 +783,6 @@
       menu.appendChild(h('div',{class:'room-choices'},labels.map((label,index)=>
         h('a',{class:'room-choice',href:links[index],text:label})
       )));
-      const clip = h('video', {id:'roomClip', playsinline:'', loop:'', autoplay:'', muted:'', controls:'',
-        'aria-label':'ビールヘルパーの動画'});
-      clip.muted = true;
-      clip.src = 'beer-helper.mp4';
-      menu.appendChild(h('div', {class:'room-video'}, [clip]));
       return menu;
     }
     const grid = h('div',{class:'grid'},[

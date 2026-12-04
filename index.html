@@ -871,8 +871,13 @@
           border-radius: 14px;
           text-align:center;
         }
-        .train-banner{box-sizing:border-box;max-width:100%;margin:0 auto 10px;padding:3px;border:4px solid #185db2;border-radius:16px;background:#cde4ff;box-shadow:0 5px 14px #163d743d}
+        .train-banner{position:relative;container-type:inline-size;box-sizing:border-box;margin:0 auto 10px;padding:3px;border:4px solid #185db2;border-radius:16px;background:#cde4ff;box-shadow:0 5px 14px #163d743d}
         .train-banner img{display:block;width:100%;height:auto;border-radius:9px}
+        .train-banner-copy{position:absolute;left:29%;right:15%;top:42%;text-align:center;font:900 clamp(20px,9vw,70px)/1 system-ui,sans-serif;font-size:clamp(16px,10.1cqi,82px);pointer-events:none}
+        .train-banner-title{display:block;color:#064caa;letter-spacing:.01em;-webkit-text-stroke:2px #fff;paint-order:stroke fill;text-shadow:0 1px 3px #fff}
+        .train-banner-recipient{display:block;margin-top:.14em;color:#bd1528;font-size:.45em;line-height:1.18;overflow-wrap:anywhere;-webkit-text-stroke:1px #fff;paint-order:stroke fill}
+        .train-banner.christmas .train-banner-copy{display:none}
+        .train-banner:not(.christmas) .train-banner-copy{left:24%;right:12%;top:40%}
         .train-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto 12px}
         .train-actions button{min-height:54px;font:inherit;font-size:1.05rem;font-weight:900;border:2px solid;border-radius:14px;cursor:pointer}
         #mirrorOpen{color:#152638;border-color:#69798a;background:linear-gradient(155deg,#fafcff 19%,#cbd4dd 46%,#f3f6f9 49%,#a9b7c4 85%);box-shadow:inset 0 0 0 2px #ffffffa8,0 3px 7px #39495440}
@@ -949,8 +954,12 @@
     <script src="helmate-intro.js"></script>
 <div class="outer-frame">
 
-    <div class="train-banner">
-        <img id="trainBannerImage" src="train-christmas.webp" alt="ヘルパーステーション トレイン">
+    <div class="train-banner christmas" id="trainBanner">
+        <img src="train-christmas-holly.png" id="trainBannerImage" alt="HELMATE トレイン クリスマス看板">
+        <div class="train-banner-copy">
+            <span class="train-banner-title">HELMATE</span>
+            <span class="train-banner-recipient" id="signRecipient">トレイン</span>
+        </div>
     </div>
     <div class="train-actions">
         <button type="button" id="mirrorOpen">手鏡</button>
@@ -1108,7 +1117,7 @@
         <img src="nikaido-logo.webp" alt="nikaido-logo">
     </div>
 
-    <p class="creator-credit">制作：Office Nikaido<br><strong>VER 1015</strong><br>製造年月日（更新日）<time datetime="2026-12-04">2026年12月4日</time></p>
+    <p class="creator-credit">制作：Office Nikaido<br><strong>VER 1020</strong><br>製造年月日（更新日）<time datetime="2026-12-04">2026年12月4日</time></p>
 
     <!-- ===== メモ帳モーダル ===== -->
     <div id="memoModal" class="modal-backdrop" aria-hidden="true">
@@ -1883,9 +1892,12 @@
   close.addEventListener('click',closeMirror);
   window.addEventListener('pagehide',closeMirror);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)closeMirror();});
-  const seasonal={christmas:'train-christmas.webp',normal:'train-normal.svg'};
-  const now=new Date();
-  document.getElementById('trainBannerImage').src=(now.getMonth()===11)?seasonal.christmas:seasonal.normal;
+  if(new Date().getMonth()!==11){
+    document.getElementById('trainBanner').classList.remove('christmas');
+    const image=document.getElementById('trainBannerImage');
+    image.src='train-normal.svg';
+    image.alt='';
+  }
 })();
 </script>
 </body>
