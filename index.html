@@ -518,10 +518,10 @@
           border:none;
           font-weight:700;
           cursor:pointer;
-          background: linear-gradient(135deg, #b07b4a, #e0c6a4);
+          background: #fff3b8;
           color:#2b1a12;
           box-shadow: 0 4px 10px rgba(120,72,40,0.6);
-          outline:1px solid #7a4c2a;
+          outline:1px solid #b18417;
           outline-offset:0;
           text-align:center;
           white-space: normal;
@@ -531,33 +531,6 @@
         }
         .shop-btn:active{ transform: translateY(1px); }
 
-        .terms-box{
-          max-width:520px;
-          width:100%;
-          margin:14px auto 6px;
-          background: rgba(255,255,255,0.92);
-          border-radius:14px;
-          border:2px solid var(--accent-blue);
-          box-shadow: 0 8px 18px rgba(15,23,42,0.35);
-          overflow:hidden;
-        }
-        .terms-title{
-          padding:10px 12px;
-          font-weight:900;
-          color:#1f3b7a;
-          background: linear-gradient(135deg, #e0f2fe, #fde68a);
-          border-bottom:1px solid rgba(47,102,201,0.35);
-          white-space: normal;
-          word-break: break-word;
-        }
-        .terms-body{
-          padding:12px 12px 14px;
-          font-size:0.82rem;
-          line-height:1.65;
-          color:#0f172a;
-          white-space: pre-wrap;
-          word-break: break-word;
-        }
 
         .toast{
           position: fixed;
@@ -691,23 +664,6 @@
           border:0;
           padding:0;
           margin:0;
-        }
-
-        .keypad-logos {
-          margin-top: 10px;
-          display: flex;
-          justify-content: center;
-          align-items: stretch;
-          gap: 0;
-          max-width: 360px;
-          width: 100%;
-        }
-        .keypad-logos img {
-          flex: 1 1 0;
-          width: 100%;
-          height: 120px;
-          object-fit: contain;
-          display: block;
         }
 
         /* ===== メモ帳モーダル ===== */
@@ -941,11 +897,22 @@
         border-radius: 999px;
     }
     #phoneToggle[aria-expanded="true"] { background: #0c5632; }
-    .home-screen-guide h2 { margin: 0; font-size: 1rem; }
-    .home-screen-guide h3 { margin: 1em 0 .3em; font-size: 1rem; }
-    .home-screen-guide p { margin: 0 0 .65em; }
-    .home-screen-guide ol { margin: 0; padding-inline-start: 1.5em; }
-    .home-screen-guide li + li { margin-top: .25em; }
+    .main-switch-row { align-items: center; }
+    .main-switch-row .main-switch { min-height: 58px; padding: 8px 6px; letter-spacing: .04em; }
+    .shopping-heading { background: #ffdc4c; border-color: #996b13; color: #39280a; }
+    .keypad-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px auto 0; }
+    .keypad-logos img { width: 100%; height: auto; aspect-ratio: 1; }
+    .guide-menu { display: grid; gap: 10px; width: min(100%, 520px); margin: 16px auto; }
+    .guide-button { min-height: 50px; padding: 8px 14px; border: 2px solid #23518e; border-radius: 14px; background: #e8f2ff; color: #113562; font: inherit; font-weight: 800; cursor: pointer; }
+    .guide-dialog { width: min(calc(100% - 24px), 660px); max-height: 88dvh; padding: 0; border: 2px solid #23518e; border-radius: 16px; background: #fff; color: #16263a; }
+    .guide-dialog::backdrop { background: rgba(10, 27, 53, .62); }
+    .guide-dialog header { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; background: #e8f2ff; border-bottom: 1px solid #a4bbd9; }
+    .guide-dialog h2 { margin: 0; font-size: 1.1rem; }
+    .guide-dialog header button { white-space: nowrap; background: #fff; }
+    .guide-content { padding: 4px 16px 16px; line-height: 1.65; }
+    .guide-content dt { margin-top: .7em; font-weight: 800; }
+    .guide-content dd { margin: 0 0 .5em; }
+    html.guide-open { overflow: hidden; }
     .creator-credit { margin: 10px 0 0; text-align: center; color: #334155; font-size: .85rem; }
     #phoneToggle .phone-symbol { width: 46px; height: 46px; object-fit: contain; }
 </style>
@@ -999,6 +966,14 @@
                 <div class="main-switch-help">豆知識とゲームを楽しめます。</div>
             </div>
             <div class="main-switch-row">
+                <button type="button" id="btnLargeMemo" class="main-switch">大画面メモ</button>
+                <div class="main-switch-help">文字や音声で入力し、相手に大きな文字で見せられます。</div>
+            </div>
+            <div class="main-switch-row">
+                <button type="button" id="btnAgeTopics" class="main-switch">年齢話題</button>
+                <div class="main-switch-help">年齢を入れると、18〜30歳ごろの歌手・映画・流行・出来事を一覧で見られます。</div>
+            </div>
+            <div class="main-switch-row">
                 <button id="btnKai" class="main-switch main-switch-blue">介護福祉士問題集</button>
                 <div class="main-switch-help">介護の事例から、最も適切な対応や判断を選ぶ４択問題です。</div>
             </div>
@@ -1012,13 +987,8 @@
 
     <div class="app-grid">
         <button id="btnMemo" class="app-btn" data-open="">メモ帳</button>
-        <button type="button" id="btnLargeMemo" class="app-btn">大画面メモ</button>
-        <button type="button" id="btnAgeTopics" class="app-btn">年齢話題</button>
         <button id="btnCalc" class="app-btn" data-open="">録音</button>
-        <button id="btnLine" class="app-btn" data-open="https://www.tiktok.com/">Tiktok</button>
         <button class="app-btn" data-open="https://www.yahoo.co.jp/">ヤフー</button>
-        <button class="app-btn" data-open="https://www.cmoa.jp/">コミックシーモア</button>
-        <button class="app-btn" data-open="https://ebookjapan.yahoo.co.jp/">イーブックジャパン</button>
         <button class="app-btn" data-open="https://www.rakuten.co.jp/">楽天</button>
         <button class="app-btn" data-open="https://www.amazon.co.jp/">アマゾン</button>
         <button class="app-btn" data-open="https://www.youtube.com/">youtube</button>
@@ -1036,7 +1006,7 @@
     </div>
 
     <div class="section-title">
-        <h2 class="section-heading">お買い物情報（大分市版）</h2>
+        <h2 class="section-heading shopping-heading">お買い物情報（大分市版）</h2>
         <div class="one-touch-desc">店名を押すと、店舗のチラシページが開きます。掲載中のチラシの開催期間をご確認ください。</div>
     </div>
 
@@ -1082,31 +1052,8 @@
         </table>
     </div>
 
-    <div class="rule-box">
-        <div class="rule-box-head">
-            <div class="rule-badge">⏱</div>
-            <div>変更方法（１秒ルール）</div>
-        </div>
-        <div class="rule-box-body">変更できる文字や画像は１秒長押ししてください。押している間はオレンジに光ります。文字は入力画面、写真は画像の操作画面または選択画面が開きます。</div>
-    </div>
 
-    <div class="rule-box">
-        <div class="rule-box-head"><div>鏡が出ない時</div></div>
-        <div class="rule-box-body">鏡が出ない時は画面右側などにある黒い３点をタップしデフォルトのブラウザをタップして下さい</div>
-    </div>
 
-    <div class="terms-box">
-        <div class="terms-title">ご利用について・ご利用規約</div>
-        <div id="termsBody" class="terms-body">ヘルメイトは、大分市のヘルパーステーション「トレイン」の皆さまが、日々の業務を楽しく、効率よく進めるための無料アプリです。手鏡や電話、スーパーのチラシ、利用者ごとの情報を整理する機能などがあります。
-
-【ご利用と配布】
-本アプリは無料で利用でき、自由に配布できます。利用期限はありません。GitHub Pagesの無料枠で公開が続く間は、無料で利用できます。バージョンアップは原則として予定していません。外部サイトでは、各サイトの利用条件が適用されます。
-
-【データの管理】
-本アプリは個人で使うためのものです。登録データはお使いのブラウザに保存され、他の職員や端末とは自動で共有されません。職員間の連絡は、事業所で利用しているLINEなどをご利用ください。
-
-ご利用はご自身の判断と責任でお願いします。利用者の実名や写真などを登録する場合は、所属事業所の許可とルールに従い、端末とデータをご自身で管理してください。本アプリ独自の暗証番号や暗号化はありません。ブラウザのデータを消去すると、登録内容も消える場合があります。</div>
-    </div>
 
     <div id="trainMirror" class="train-mirror" role="dialog" aria-label="手鏡" aria-hidden="true">
         <div class="train-mirror-view">
@@ -1121,37 +1068,23 @@
 
     <input id="restoreFile" type="file" accept="application/json">
 
+
+
+    <nav class="guide-menu" aria-label="ご利用案内">
+        <button type="button" class="guide-button" data-guide="guideUsage">ご利用と配布</button>
+        <button type="button" class="guide-button" data-guide="guideData">データの管理</button>
+        <button type="button" class="guide-button" data-guide="guideIcons">スマホにアイコン追加法</button>
+    </nav>
+    <p class="creator-credit">制作：Office Nikaido<br><strong>VER 1024</strong><br>製造年月日（更新日）<time datetime="2026-12-05">2026年12月5日</time></p>
+    <div class="guide-menu">
+        <button type="button" class="guide-button" data-guide="guideAll">全機能説明</button>
+    </div>
     <div class="keypad-logos">
         <img src="helmate-logo.webp" alt="Helmate — Presented by Office Nikaido">
         <img src="hel.webp" alt="hel">
         <img src="nikaido-logo.webp" alt="nikaido-logo">
     </div>
 
-    <section class="rule-box home-screen-guide" aria-labelledby="homeScreenGuideTitle">
-        <div class="rule-box-head">
-            <h2 id="homeScreenGuideTitle">スマホのホーム画面にアイコンを追加する方法</h2>
-        </div>
-        <div class="rule-box-body">
-            <p>案内にあるURLをタップするか、スマホのカメラでQRコードを読み取り、表示されたURLをタップします。次の手順で追加すると、次回からアイコンを押すだけで開けます。</p>
-            <h3>Android（Chrome）</h3>
-            <ol>
-                <li>ヘルメイトの表紙をChromeで開きます。</li>
-                <li>右上の「︙」から「ホーム画面に追加」をタップします。</li>
-                <li>「ショートカットを作成」が出たら選び、名前を「ヘルメイト」にして「追加」をタップします。</li>
-            </ol>
-            <h3>iPhone（Safari）</h3>
-            <ol>
-                <li>ヘルメイトの表紙をSafariで開きます。</li>
-                <li>「共有」（四角から上向き矢印）をタップします。見当たらない場合は、ページのメニューから「共有」を開きます。</li>
-                <li>「ホーム画面に追加」を選び、名前を「ヘルメイト」にして右上の「追加」をタップします。</li>
-            </ol>
-            <h3>設定完了の確認</h3>
-            <p>ホーム画面のアイコンから開きます。最初の電車が無音の場合は、表紙の「電車」を押してください。「手鏡」を押し、カメラの許可を求められたら許可してください。電車の音が聞こえ、手鏡に映ったら設定完了です。</p>
-            <p style="margin-top:.8em">LINEなどのアプリ内で開いた場合は、リンクをコピーしてAndroidはChrome、iPhoneはSafariで開いてください。</p>
-        </div>
-    </section>
-
-    <p class="creator-credit">制作：Office Nikaido<br><strong>VER 1023</strong><br>製造年月日（更新日）<time datetime="2026-12-04">2026年12月4日</time></p>
 
     <!-- ===== メモ帳モーダル ===== -->
     <div id="memoModal" class="modal-backdrop" aria-hidden="true">
@@ -1188,6 +1121,88 @@
         </div>
     </div>
 
+    <dialog class="guide-dialog" id="guideUsage" aria-labelledby="guideUsageTitle">
+        <header>
+            <h2 id="guideUsageTitle">ご利用と配布</h2>
+            <form method="dialog"><button class="guide-button" autofocus>戻る</button></form>
+        </header>
+        <div class="guide-content">
+            <p>ヘルメイトは、大分市のヘルパーステーション「トレイン」の皆さまが、日々の業務を楽しく、効率よく進めるための無料アプリです。手鏡や電話、スーパーのチラシ、利用者ごとの情報を整理する機能などがあります。</p><p>本アプリは無料で利用でき、自由に配布できます。利用期限はありません。GitHub Pagesの無料枠で公開が続く間は、無料で利用できます。バージョンアップは原則として予定していません。外部サイトでは、各サイトの利用条件が適用されます。</p>
+        </div>
+    </dialog>
+
+    <dialog class="guide-dialog" id="guideData" aria-labelledby="guideDataTitle">
+        <header>
+            <h2 id="guideDataTitle">データの管理</h2>
+            <form method="dialog"><button class="guide-button" autofocus>戻る</button></form>
+        </header>
+        <div class="guide-content">
+            <p>本アプリは個人で使うためのものです。登録データはお使いのブラウザに保存され、他の職員や端末とは自動で共有されません。職員間の連絡は、事業所で利用しているLINEなどをご利用ください。</p><p>ご利用はご自身の判断と責任でお願いします。利用者の実名や写真などを登録する場合は、所属事業所の許可とルールに従い、端末とデータをご自身で管理してください。本アプリ独自の暗証番号や暗号化はありません。ブラウザのデータを消去すると、登録内容も消える場合があります。</p><p>バックアップは「データ記録」を１秒長押しして保存します。「データ復活」を１秒長押しして保存したファイルを選びます。復元すると現在の記録を上書きします。</p>
+        </div>
+    </dialog>
+
+    <dialog class="guide-dialog" id="guideIcons" aria-labelledby="guideIconsTitle">
+        <header>
+            <h2 id="guideIconsTitle">スマホにアイコン追加法</h2>
+            <form method="dialog"><button class="guide-button" autofocus>戻る</button></form>
+        </header>
+        <div class="guide-content">
+            <p>案内にあるURLをタップするか、スマホのカメラでQRコードを読み取り、表示されたURLをタップします。次の手順で追加すると、次回からアイコンを押すだけで開けます。</p>
+            <h3>Android（Chrome）</h3>
+            <ol>
+                <li>ヘルメイトの表紙をChromeで開きます。</li>
+                <li>右上の「︙」から「ホーム画面に追加」をタップします。</li>
+                <li>「ショートカットを作成」が出たら選び、名前を「ヘルメイト」にして「追加」をタップします。</li>
+            </ol>
+            <h3>iPhone（Safari）</h3>
+            <ol>
+                <li>ヘルメイトの表紙をSafariで開きます。</li>
+                <li>「共有」（四角から上向き矢印）をタップします。見当たらない場合は、ページのメニューから「共有」を開きます。</li>
+                <li>「ホーム画面に追加」を選び、名前を「ヘルメイト」にして右上の「追加」をタップします。</li>
+            </ol>
+            <h3>設定完了の確認</h3>
+            <p>ホーム画面のアイコンから開きます。最初の電車が無音の場合は、表紙の「電車」を押してください。「手鏡」を押し、カメラの許可を求められたら許可してください。電車の音が聞こえ、手鏡に映ったら設定完了です。</p>
+            <p style="margin-top:.8em">LINEなどのアプリ内で開いた場合は、リンクをコピーしてAndroidはChrome、iPhoneはSafariで開いてください。</p>
+        </div>
+    </dialog>
+
+    <dialog class="guide-dialog" id="guideAll" aria-labelledby="guideAllTitle">
+        <header>
+            <h2 id="guideAllTitle">全機能説明</h2>
+            <form method="dialog"><button class="guide-button" autofocus>戻る</button></form>
+        </header>
+        <div class="guide-content">
+            <h3>表紙</h3>
+<dl>
+  <dt>手鏡</dt><dd>前面カメラを鏡として使います。初回はカメラの利用を許可してください。映らない場合はAndroidのChromeまたはiPhoneのSafariで開き直し、カメラの許可を確認します。「戻る」で閉じます。</dd>
+  <dt>電車／タップして表紙へ</dt><dd>「電車」で起動動画を再生します。最後まで見るか、画面をタップして表紙に戻ります。</dd>
+</dl>
+<h3>メイン機能</h3>
+<dl>
+  <dt>利用者リスト</dt><dd>氏名・よみがな・写真を管理します。番号またはよみがなを１秒長押しすると並び替えます。番号を選び「カルテ選択」で記録を開きます。「削除（5秒）」は選択した利用者の記録を消す操作です。写真枠を１秒長押しすると登録・変更・削除ができます。カルテの定型語ボタンはその語を、日時ボタンは日時を入力します。「画像貼り付け」で画像を選べます。</dd>
+  <dt>リラックスルーム</dt><dd>動画を見たり、「豆知識」や「ゲーム」を開いたりできます。豆知識はジャンルを選び、「前へ」「次へ」で１件ずつ、「TOP」でジャンル選択へ戻ります。ゲームの「開始」で、色探し・数字探し・トランプのペア探し・ポーカー・丁半を遊べます。</dd>
+  <dt>大画面メモ</dt><dd>文字を入力し、「拡大」で相手に見せます。音声入力はスマホのキーボードのマイクを使います。横持ちで幅を広く使え、長文は上下にスクロールできます。「戻る」で入力に戻ります。</dd>
+  <dt>年齢話題</dt><dd>年齢と、必要に応じて性別を入力し「表示」を押します。18〜30歳ごろの歌手・映画・流行・出来事を表示します。性別を選ぶと該当する話題が加わり、未選択では共通の話題が出ます。「戻る」で入力に戻ります。</dd>
+  <dt>介護福祉士問題集</dt><dd>分野を選び「開始／続き」を押します。選択肢を押して回答し、解説を確認します。「次へ」は未回答でも進めます。「前へ」で前の問題、「ＴＯＰへ」で分野選択に戻ります。各リセットボタンは、表示された範囲の学習記録を初期化します。</dd>
+</dl>
+<h3>便利アプリと電話</h3>
+<dl>
+  <dt>メモ帳</dt><dd>通常のメモを開きます。「画像」で写真を選び、「消す」でメモを消去、「閉じる」で表紙に戻ります。</dd>
+  <dt>録音／再生</dt><dd>対応するAndroidアプリ環境で使えます。「録音」で録音操作、「再生」で録音一覧を開き、「一覧更新」でリストを読み直します。</dd>
+  <dt>ヤフー・楽天・アマゾン・youtube・グーぐるマップ</dt><dd>順に、情報検索、楽天とアマゾンでの買い物、動画、地図の各サイトを開きます。</dd>
+  <dt>ワンタッチ電話</dt><dd>８件の電話欄を開閉します。登録した番号のつまみを右端までスライドすると発信画面が開きます。電話の欄を１秒長押しすると名前と番号を編集できます。</dd>
+</dl>
+<h3>お買い物・データ・ご利用案内</h3>
+<dl>
+  <dt>イオン高城店・サンリブ明野・トライアル下郡店・新鮮市場 花高松店</dt><dd>それぞれの店舗のチラシページを開きます。掲載中のチラシの開催期間をご確認ください。</dd>
+  <dt>データ記録／データ復活</dt><dd>１秒長押しでバックアップを保存、または保存済みファイルを読み込みます。復元すると現在の記録を上書きします。</dd>
+  <dt>表紙の情報欄</dt><dd>変更できる文字や画像は１秒長押しします。押している間はオレンジに光り、文字の入力画面や画像の操作画面が開きます。</dd>
+  <dt>ご利用と配布・データの管理・スマホにアイコン追加法・全機能説明</dt><dd>利用条件、保存やバックアップ、ホーム画面への追加手順、この機能説明をそれぞれ開きます。「戻る」で表紙に戻ります。</dd>
+</dl>
+        </div>
+    </dialog>
+
+    <script src="cover-guides.js" defer></script>
     <script src="helmate-storage.js"></script>
 <script>
         /* ====== 基本ユーティリティ ====== */
